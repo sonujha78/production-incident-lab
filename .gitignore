@@ -1,0 +1,22 @@
+# secrets
+.env
+*.pem
+*.key
+*.crt
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# logs and backups
+*.log
+backups/
+*.sql.gz
