@@ -79,4 +79,13 @@ services:
 
 volumes:
   pgdata:
+    name: pil_pgdata
+    external: true
   mqdata:
+    name: pil_mqdata
+    external: true
+
+networks:
+  default:
+    name: pil_net
+    external: true

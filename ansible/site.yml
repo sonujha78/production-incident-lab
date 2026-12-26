@@ -1,0 +1,28 @@
+- name: Prepare the lab host
+  hosts: lab
+  become: true
+  vars:
+    lab_user: "{{ lookup('env', 'USER') }}"
+  tasks:
+    - name: Install troubleshooting tools
+      ansible.builtin.apt:
+        name: [curl, jq, htop, sysstat, openssl]
+        state: present
+
+    - name: Create the backup directory
+      ansible.builtin.file:
+        path: /var/backups/incident-lab
+        state: directory
+        owner: "{{ lab_user }}"
+        mode: "0750"
+
+    - name: Allow memory overcommit for Redis
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/99-incident-lab.conf
+        content: "vm.overcommit_memory = 1\n"
+        mode: "0644"
+      notify: Reload sysctl
+
+  handlers:
+    - name: Reload sysctl
+      ansible.builtin.command: sysctl --system
