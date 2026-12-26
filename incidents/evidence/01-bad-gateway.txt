@@ -1,0 +1,18 @@
+ Container production-incident-lab-api-green-1 Stopping 
+ Container production-incident-lab-api-green-1 Stopped 
+HTTP status: 504
+nginx-1  | 172.22.0.1 - - [26/Dec/2026:05:22:17 +0000] "GET /ready HTTP/1.1" 200 46 "-" "curl/8.18.0" "-"
+nginx-1  | 2026/12/26 05:45:36 [error] 112#112: *1169 upstream timed out (110: Operation timed out) while connecting to upstream, client: 172.22.0.1, server: , request: "GET /version HTTP/1.1", upstream: "http://172.22.0.6:8000/version", host: "localhost:8080"
+nginx-1  | 172.22.0.1 - - [26/Dec/2026:05:45:36 +0000] "GET /version HTTP/1.1" 504 167 "-" "curl/8.18.0" "-"
+NAME                                  IMAGE                                               COMMAND                  SERVICE     CREATED          STATUS                     PORTS
+production-incident-lab-api-green-1   ghcr.io/sonujha78/production-incident-lab:c6e9c84   "uvicorn app.main:ap…"   api-green   32 minutes ago   Exited (0) 3 seconds ago   
+ Container production-incident-lab-rabbitmq-1 Waiting 
+ Container production-incident-lab-postgres-1 Waiting 
+ Container production-incident-lab-redis-1 Waiting 
+ Container production-incident-lab-redis-1 Healthy 
+ Container production-incident-lab-postgres-1 Healthy 
+ Container production-incident-lab-rabbitmq-1 Healthy 
+ Container production-incident-lab-api-green-1 Starting 
+ Container production-incident-lab-api-green-1 Started 
+2026/12/26 05:45:45 [notice] 123#123: signal process started
+After fix: 200

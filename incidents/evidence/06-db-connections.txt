@@ -1,0 +1,27 @@
+NOTICE:  role "lab_limited" does not exist, skipping
+DROP ROLE
+CREATE ROLE
+--- fourth connection
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  too many connections for role "lab_limited"
+--- who holds them
+ pid  |   usename   | state  |        query        
+------+-------------+--------+---------------------
+ 7883 | lab_limited | active | SELECT pg_sleep(20)
+ 7882 | lab_limited | active | SELECT pg_sleep(20)
+ 7884 | lab_limited | active | SELECT pg_sleep(20)
+(3 rows)
+
+ pg_terminate_backend 
+----------------------
+ t
+ t
+ t
+(3 rows)
+
+--- after fix
+ ?column? 
+----------
+        1
+(1 row)
+
+DROP ROLE

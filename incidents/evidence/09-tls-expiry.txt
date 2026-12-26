@@ -1,0 +1,9 @@
+2026/12/26 05:52:31 [notice] 34#34: signal process started
+--- short-lived certificate
+notAfter=Dec 27 05:52:31 2026 GMT
+Certificate will expire
+ALERT: expires within 7 days
+--- renew
+2026/12/26 05:52:33 [notice] 52#52: signal process started
+notAfter=Mar 26 05:52:33 2027 GMT
+Certificate will not expire

@@ -1,0 +1,15 @@
+ Container production-incident-lab-worker-1 Stopping 
+ Container production-incident-lab-worker-1 Stopped 
+name	messages	consumers
+payments	150	0
+payments.dead	0	0
+QueueBacklog firing
+ Container production-incident-lab-rabbitmq-1 Waiting 
+ Container production-incident-lab-postgres-1 Waiting 
+ Container production-incident-lab-redis-1 Waiting 
+ Container production-incident-lab-postgres-1 Healthy 
+ Container production-incident-lab-redis-1 Healthy 
+ Container production-incident-lab-rabbitmq-1 Healthy 
+ Container production-incident-lab-worker-1 Starting 
+ Container production-incident-lab-worker-1 Started 
+Queue drained in about 35 seconds

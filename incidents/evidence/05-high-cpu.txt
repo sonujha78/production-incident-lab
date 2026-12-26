@@ -1,0 +1,5 @@
+Before: 0.003081s 0.002867s 0.002966s 0.002689s 0.001765s 
+During: 0.067270s 0.184168s 0.284411s 0.378149s 0.087996s 
+CONTAINER ID   NAME                                  CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O     PIDS
+3a4fd52107be   production-incident-lab-api-green-1   20.25%    80.87MiB / 14.84GiB   0.53%     589kB / 814kB   16.8MB / 0B   16
+After: 0.003051s 0.002032s 0.003011s 0.002463s 0.002759s 

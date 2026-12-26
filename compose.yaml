@@ -20,7 +20,7 @@ x-app: &app
 services:
   nginx:
     image: nginx:1.28-alpine
-    ports: ["127.0.0.1:8080:80"]
+    ports: ["127.0.0.1:8080:80", "127.0.0.1:8443:443"]
     volumes: ["./nginx:/etc/nginx/conf.d:ro"]
     restart: unless-stopped
     logging: *logging
