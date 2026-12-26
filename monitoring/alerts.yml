@@ -1,0 +1,28 @@
+groups:
+  - name: lab
+    rules:
+      - alert: ApiDown
+        expr: sum(up{job="api"}) == 0
+        for: 30s
+        labels: { severity: critical }
+        annotations: { summary: "No API instance is up" }
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) / sum(rate(http_requests_total[1m])) > 0.05
+        for: 30s
+        labels: { severity: critical }
+        annotations: { summary: "More than 5% of requests are failing" }
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{path="/orders"}[2m]))) > 0.5
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "p95 latency above 500ms" }
+      - alert: QueueBacklog
+        expr: sum(rabbitmq_queue_messages_ready) > 100
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "Messages are piling up in RabbitMQ" }
+      - alert: DiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "Less than 15% disk space left" }
