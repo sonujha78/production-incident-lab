@@ -14,6 +14,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("api")
 
 VERSION = os.getenv("APP_VERSION", "dev")
+CHAOS = os.getenv("CHAOS", "")  # lab only
 REQUESTS = Counter("http_requests_total", "HTTP requests", ["method", "path", "status"])
 LATENCY = Histogram("http_request_duration_seconds", "Request latency", ["path"])
 
@@ -60,6 +61,8 @@ def health():
 def ready(response: Response):
     """Readiness: dependencies are reachable."""
     checks = services.check_dependencies()
+    if CHAOS == "not-ready":
+        checks["app"] = "down"
     if any(state != "ok" for state in checks.values()):
         response.status_code = 503
     return checks
@@ -77,6 +80,8 @@ def metrics():
 
 @app.post("/orders", status_code=201)
 def create_order(order: OrderIn):
+    if CHAOS == "errors":
+        raise HTTPException(500, "injected failure")
     try:
         order_id = services.create_order(order.item, order.amount)
         services.publish_payment(order_id)
